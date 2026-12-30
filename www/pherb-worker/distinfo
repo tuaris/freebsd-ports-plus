@@ -1,6 +1,6 @@
-TIMESTAMP = 1798616970
-SHA256 (pherb/v0.8.0.tar.gz) = 0dbb347248e4c8164ac50db0401dfd70ab2651971e0966d27eb3a447f920dfe7
-SIZE (pherb/v0.8.0.tar.gz) = 191832
+TIMESTAMP = 1798658986
+SHA256 (pherb/v0.8.1.tar.gz) = 4d62fa60cc19f4f6ad8431a27ada57e3d95cfbe6fa6ae6f475ee2ba5c93afe8f
+SIZE (pherb/v0.8.1.tar.gz) = 192890
 SHA256 (pherb/8aa960a514e1f2863659251cb0cf4de4de948fe0.tar.gz) = d11d1f6b4e16bd1bb1645c2c1fa936cea4880e490706bdffba0a67822afea5d5
 SIZE (pherb/8aa960a514e1f2863659251cb0cf4de4de948fe0.tar.gz) = 312505
 SHA256 (pherb/2561077ae6e79febeb5837d08538cc6449b7ac6a.tar.gz) = d830c51753e0879047cb1917feda15875f6b5af74184761a0ff2c5b9c369ef6d

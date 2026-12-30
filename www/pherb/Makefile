@@ -1,5 +1,5 @@
 PORTNAME?=	pherb
-PORTVERSION=	0.5.7
+PORTVERSION=	0.8.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/tuaris/pherb/archive/refs/tags/
 DISTNAME=	v${PORTVERSION}

@@ -1,5 +1,6 @@
 %%LIBEXECDIR%%/pherb-consumer
 %%LIBEXECDIR%%/classes/Pherb/JetStream.class.php
+%%LIBEXECDIR%%/classes/Pherb/JobOptions.class.php
 %%LIBEXECDIR%%/classes/Pherb/JobStore.class.php
 %%LIBEXECDIR%%/classes/Pherb/OutputFormatter.class.php
 %%LIBEXECDIR%%/classes/Pherb/PipelineDispatcher.class.php

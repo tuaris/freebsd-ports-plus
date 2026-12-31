@@ -1,3 +1,4 @@
+identityd:*:416:416::0:0:identityd daemon user:/nonexistent:/usr/sbin/nologin
 arcadedb:*:801:801::0:0:ArcadeDB Daemon:/var/db/arcadedb:/usr/sbin/nologin
 pherb:*:803:803::0:0:Pherb Daemon:/nonexistent:/usr/sbin/nologin
 ssekeepalive:*:822:822::0:0:SSE Keep-Alive Shim:/nonexistent:/usr/sbin/nologin

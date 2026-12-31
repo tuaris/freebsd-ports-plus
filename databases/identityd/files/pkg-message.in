@@ -1,0 +1,41 @@
+[
+{ type: install
+  message: <<EOM
+First steps after installing identityd (run as root):
+
+1. Generate the credential key file outside the database directory, then make
+   it owned by the daemon user with mode 0600:
+
+	%%PREFIX%%/bin/idctl keygen --out %%ETCDIR%%/credential.key
+	chown identityd:identityd %%ETCDIR%%/credential.key
+	chmod 0600 %%ETCDIR%%/credential.key
+
+   It refuses to overwrite an existing key file. Keep a secure backup: losing
+   the key means losing the stored credentials.
+
+2. Edit %%ETCDIR%%/identityd.conf (created on install): set key_file in
+   [credentials] and uncomment [client.idctl] with uid = 0 at the bottom
+   (daemon refuses to start without a uid):
+
+	key_file = %%ETCDIR%%/credential.key
+	[client.idctl]
+	uid = 0
+
+3. Enable and start the service. In a jail, allow.mlock must be set in the
+   jail's configuration on the host before starting:
+
+	sysrc identityd_enable=YES
+	service identityd start
+
+   If the service is not running after start, the reason is in
+   /var/log/messages (service identityd start prints no error because
+   daemon(8) has already detached).
+
+4. Check that the service answers:
+
+	%%PREFIX%%/bin/idctl getuser nonexistent
+
+   "error: not found" means it works: the reply comes from the daemon.
+EOM
+}
+]

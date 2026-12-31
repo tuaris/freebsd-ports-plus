@@ -1,0 +1,9 @@
+identityd is an identity database server written in Zig on LMDB. It serves
+identity and group documents, typed directed edges and graph queries, plus
+credentials: Argon2id passwords with SCRAM-SHA-256 material for SASL servers,
+and TOTP secrets with single-use step tracking.
+
+Clients use a compact binary protocol over a Unix stream socket or TCP with
+mandatory TLS 1.3 client certificates. idctl is the management CLI. The server
+runs event-loop workers across the available cores, a group-commit writer
+thread, and a separate pool for password cryptography.

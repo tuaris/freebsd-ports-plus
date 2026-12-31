@@ -40,8 +40,9 @@ pherb_consumer_prestart()
         /usr/bin/install -o ${pherb_consumer_user} -g ${pherb_consumer_group} -m 640 /dev/null ${logfile}
     fi
 
+    # The API reads this file as another user
     _health_file="/var/run/pherb-consumer.health"
-    /usr/bin/install -o ${pherb_consumer_user} -g ${pherb_consumer_group} -m 640 /dev/null "${_health_file}" 2>/dev/null || true
+    /usr/bin/install -o ${pherb_consumer_user} -g ${pherb_consumer_group} -m 644 /dev/null "${_health_file}" 2>/dev/null || true
 }
 
 pherb_consumer_poststop()

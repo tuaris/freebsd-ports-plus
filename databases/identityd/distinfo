@@ -1,0 +1,9 @@
+TIMESTAMP = 1798704306
+SHA256 (identityd/a89908969c9d12009bb9cf66f081215e11210607.tar.gz) = 8de2ec398cbb7176e8472ead4b0666c527081fac2e6cbfc008fa6f55e924e3b6
+SIZE (identityd/a89908969c9d12009bb9cf66f081215e11210607.tar.gz) = 1060456
+SHA256 (identityd/v0.3.0.tar.gz) = bb88e50a8e30bd4032fd166fa255126ab6163d3af0e3f5afecd931ef471bd52b
+SIZE (identityd/v0.3.0.tar.gz) = 503266
+SHA256 (identityd/v0.3.2.tar.gz) = 6f8b43c9ed73c4e85062c78d1c27bad0ce3d4fd7269ee03499f3b2409e31a375
+SIZE (identityd/v0.3.2.tar.gz) = 10765
+SHA256 (identityd/LMDB_0.9.31.tar.gz) = dd70a8c67807b3b8532b3e987b0a4e998962ecc28643e1af5ec77696b081c9b0
+SIZE (identityd/LMDB_0.9.31.tar.gz) = 145208

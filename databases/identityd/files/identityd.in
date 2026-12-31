@@ -1,0 +1,45 @@
+#!/bin/sh
+
+# PROVIDE: identityd
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# identityd_enable (bool):	Set to YES to enable identityd.
+#				Default: NO
+# identityd_config (path):	Configuration file.
+#				Default: %%ETCDIR%%/identityd.conf
+# identityd_user (user):	User to run identityd as.
+#				Default: identityd
+# identityd_group (group):	Group of the runtime directory.
+#				Default: identityd
+
+. /etc/rc.subr
+
+name=identityd
+desc="Identity database server"
+rcvar=identityd_enable
+
+load_rc_config $name
+
+: ${identityd_enable:="NO"}
+: ${identityd_config:="%%ETCDIR%%/identityd.conf"}
+: ${identityd_user:="identityd"}
+: ${identityd_group:="identityd"}
+
+pidfile="/var/run/${name}/${name}.pid"
+procname="%%PREFIX%%/sbin/identityd"
+command="/usr/sbin/daemon"
+command_args="-c -f -T ${name} ${procname} --config ${identityd_config} --pid-file ${pidfile}"
+required_files="${identityd_config}"
+start_precmd="identityd_precmd"
+extra_commands="reload"
+
+identityd_precmd()
+{
+	install -d -m 0750 -o "${identityd_user}" -g "${identityd_group}" "${pidfile%/*}"
+}
+
+run_rc_command "$1"

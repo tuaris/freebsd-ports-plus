@@ -7,6 +7,7 @@ www/pherb/classes/Pherb/JobStore.class.php
 www/pherb/classes/Pherb/OutputFormatter.class.php
 www/pherb/classes/Pherb/PipelineDispatcher.class.php
 www/pherb/classes/Pherb/PyannoteClient.class.php
+www/pherb/classes/Pherb/TelemetrySender.class.php
 www/pherb/classes/Pherb/TranscriptMerger.class.php
 www/pherb/classes/Pherb/Wav2vec2Client.class.php
 www/pherb/classes/Pherb/WhisperCliBackend.class.php

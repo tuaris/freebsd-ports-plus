@@ -1,6 +1,6 @@
 PORTNAME=	pherb-align
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.0
+DISTVERSION=	0.8.6
 CATEGORIES=	www audio python
 
 MAINTAINER=	daniel@morante.net

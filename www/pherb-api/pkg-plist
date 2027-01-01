@@ -1,5 +1,6 @@
 www/pherb/api/.htaccess
 www/pherb/api/index.php
+www/pherb/classes/Pherb/CallbackSender.class.php
 www/pherb/classes/Pherb/JetStream.class.php
 www/pherb/classes/Pherb/JobOptions.class.php
 www/pherb/classes/Pherb/JobStore.class.php

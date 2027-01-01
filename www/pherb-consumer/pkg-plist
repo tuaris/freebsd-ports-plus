@@ -1,4 +1,5 @@
 %%LIBEXECDIR%%/pherb-consumer
+%%LIBEXECDIR%%/classes/Pherb/CallbackSender.class.php
 %%LIBEXECDIR%%/classes/Pherb/JetStream.class.php
 %%LIBEXECDIR%%/classes/Pherb/JobOptions.class.php
 %%LIBEXECDIR%%/classes/Pherb/JobStore.class.php
@@ -72,6 +73,7 @@
 %%LIBEXECDIR%%/schema/001_initial.sql
 %%LIBEXECDIR%%/schema/002_current_stage.sql
 %%LIBEXECDIR%%/schema/003_stage_message.sql
+%%LIBEXECDIR%%/schema/004_callback.sql
 %%LIBEXECDIR%%/system/app.conf.php
 %%LIBEXECDIR%%/system/autoload.inc.php
 %%LIBEXECDIR%%/system/bootstrap.inc.php

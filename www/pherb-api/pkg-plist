@@ -7,6 +7,7 @@ www/pherb/classes/Pherb/JetStream.class.php
 www/pherb/classes/Pherb/JobLimits.class.php
 www/pherb/classes/Pherb/JobOptions.class.php
 www/pherb/classes/Pherb/JobStore.class.php
+www/pherb/classes/Pherb/Narration.class.php
 www/pherb/classes/Pherb/OutputFormatter.class.php
 www/pherb/classes/Pherb/Pipeline.class.php
 www/pherb/classes/Pherb/PipelineDispatcher.class.php
@@ -16,6 +17,7 @@ www/pherb/classes/Pherb/StageTypes.class.php
 www/pherb/classes/Pherb/TelemetrySender.class.php
 www/pherb/classes/Pherb/Transcript.class.php
 www/pherb/classes/Pherb/TranscriptMerger.class.php
+www/pherb/classes/Pherb/Uploads.class.php
 www/pherb/classes/Pherb/Wav2vec2Client.class.php
 www/pherb/classes/Pherb/WhisperCliBackend.class.php
 www/pherb/classes/Pherb/WhisperOutput.class.php
@@ -81,6 +83,7 @@ www/pherb/libraries/EnchiladaREST/EnchiladaRequest.class.php
 www/pherb/libraries/EnchiladaREST/EnchiladaResponse.class.php
 www/pherb/libraries/Psr/Log/LoggerInterface.php
 www/pherb/pipelines/caption.json
+www/pherb/pipelines/narrate.json
 www/pherb/pipelines/transcribe.json
 www/pherb/system/app.conf.php
 www/pherb/system/autoload.inc.php

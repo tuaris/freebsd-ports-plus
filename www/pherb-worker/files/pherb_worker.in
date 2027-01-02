@@ -8,6 +8,15 @@
 #
 # pherb_worker_enable="YES"
 #
+# Optional settings:
+#
+# pherb_worker_user="pherb"           User that runs the worker and its program
+# pherb_worker_home="/var/db/pherb"   Home folder of that user, where programs keep their models
+# pherb_worker_profiles="convert burn"
+#       Run one worker for each name, with the settings in %%ETCDIR%%/worker-NAME.conf.
+#       Without it, one worker runs with %%ETCDIR%%/worker.conf.
+#       Use "service pherb_worker restart NAME" for a single one.
+#
 
 . /etc/rc.subr
 
@@ -17,22 +26,54 @@ rcvar="${name}_enable"
 load_rc_config $name
 
 : ${pherb_worker_enable:="NO"}
-: ${pherb_worker_user:="root"}
+: ${pherb_worker_user:="%%USERS%%"}
+: ${pherb_worker_home:="/var/db/pherb"}
+# The web server reads the results, whatever the umask of the one who starts the service
+: ${pherb_worker_umask:="022"}
 
-pidfile="/var/run/${name}/${name}.pid"
-logfile="/var/log/${name}.log"
+script="%%PREFIX%%/etc/rc.d/${name}"
+instance="${name}"
+config="%%ETCDIR%%/worker.conf"
+
+if [ -n "${pherb_worker_profiles}" ]; then
+    if [ $# -lt 2 ]; then
+        status=0
+        for profile in ${pherb_worker_profiles}; do
+            echo -n "${profile}: "
+            "${script}" "$1" "${profile}" || status=$?
+        done
+        exit ${status}
+    fi
+    case " ${pherb_worker_profiles} " in
+    *" $2 "*) ;;
+    *) err 1 "'$2' is not in pherb_worker_profiles" ;;
+    esac
+    instance="${name}_$2"
+    config="%%ETCDIR%%/worker-$2.conf"
+fi
+
+pidfile="/var/run/${name}/${instance}.pid"
+logfile="/var/log/${instance}.log"
+required_files="${config}"
 
 procname="%%PREFIX%%/bin/pherb-worker"
 command="/usr/sbin/daemon"
-command_args="-f -p ${pidfile} -o ${logfile} -S -T ${name} ${procname}"
+command_args="-f -p ${pidfile} -o ${logfile} -S -T ${instance} ${procname} -c ${config}"
+
+# The environment of the one who starts the service must not decide where models are found
+pherb_worker_env="HOME=${pherb_worker_home} ${pherb_worker_env}"
 
 start_precmd="${name}_prestart"
 
 pherb_worker_prestart()
 {
-    /usr/bin/install -d -o ${pherb_worker_user} -m 755 ${pidfile%/*}
-    if [ ! -f "${logfile}" ]; then
-        /usr/bin/install -o ${pherb_worker_user} -m 640 /dev/null ${logfile}
+    /usr/bin/install -d -o "${pherb_worker_user}" -m 755 "${pidfile%/*}" || return 1
+    /usr/bin/install -d -o "${pherb_worker_user}" -m 750 "${pherb_worker_home}" || return 1
+    if [ -f "${logfile}" ]; then
+        # An earlier version or another user may have written it
+        /usr/sbin/chown "${pherb_worker_user}" "${logfile}"
+    else
+        /usr/bin/install -o "${pherb_worker_user}" -m 640 /dev/null "${logfile}"
     fi
 }
 

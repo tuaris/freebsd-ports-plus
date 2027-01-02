@@ -1,6 +1,6 @@
 PORTNAME=	pherb-diarize
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.6
+DISTVERSION=	0.9.0
 CATEGORIES=	www audio python
 
 MAINTAINER=	daniel@morante.net

@@ -19,6 +19,8 @@ load_rc_config $name
 : ${pherb_consumer_enable:="NO"}
 : ${pherb_consumer_user="%%USERS%%"}
 : ${pherb_consumer_group="%%GROUPS%%"}
+# The web server reads the results, whatever the umask of the one who starts the service
+: ${pherb_consumer_umask:="022"}
 
 pidfile="/var/run/${name}/${name}.pid"
 logfile="/var/log/${name}.log"

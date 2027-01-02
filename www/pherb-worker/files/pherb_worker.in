@@ -28,6 +28,8 @@ load_rc_config $name
 : ${pherb_worker_enable:="NO"}
 : ${pherb_worker_user:="%%USERS%%"}
 : ${pherb_worker_home:="/var/db/pherb"}
+# The web server reads the results, whatever the umask of the one who starts the service
+: ${pherb_worker_umask:="022"}
 
 script="%%PREFIX%%/etc/rc.d/${name}"
 instance="${name}"

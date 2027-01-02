@@ -1,5 +1,5 @@
 PORTNAME=	pherb-worker
-DISTVERSION=	0.9.0
+DISTVERSION=	0.10.0
 CATEGORIES=	www audio
 MASTER_SITES=	https://github.com/tuaris/pherb/archive/refs/tags/:pherb
 DISTFILES=	v${DISTVERSION}${EXTRACT_SUFX}:pherb

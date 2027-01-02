@@ -1,0 +1,3 @@
+ptts reads text aloud and writes it to a WAV file. It runs the Phonon models on
+the CPU, several times faster than the speech plays. Given a local folder with a
+model, it works without a network connection.

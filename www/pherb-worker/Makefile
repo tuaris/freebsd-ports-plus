@@ -1,5 +1,5 @@
 PORTNAME=	pherb-worker
-DISTVERSION=	0.8.2
+DISTVERSION=	0.9.0
 CATEGORIES=	www audio
 MASTER_SITES=	https://github.com/tuaris/pherb/archive/refs/tags/:pherb
 DISTFILES=	v${DISTVERSION}${EXTRACT_SUFX}:pherb
@@ -27,8 +27,12 @@ CONFLICTS_INSTALL=	pherb-whisper-worker
 
 USE_RC_SUBR=	pherb_worker
 
+USERS=		pherb
+GROUPS=		pherb
+
 SUB_FILES=	pherb_worker
-SUB_LIST=	PREFIX=${PREFIX}
+SUB_LIST=	ETCDIR=${ETCDIR} \
+		USERS=${USERS}
 
 WRKSRC=		${WRKDIR}/pherb-${DISTVERSION}/cmd/pherb-worker
 

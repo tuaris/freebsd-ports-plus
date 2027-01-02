@@ -32,6 +32,7 @@ do-install:
 	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/classes
 	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/includes
 	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/libraries
+	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/pipelines
 	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/schema
 	@${MKDIR} ${STAGEDIR}${LIBEXECDIR}/system
 	@${MKDIR} ${STAGEDIR}${ETCDIR}
@@ -42,6 +43,7 @@ do-install:
 	${INSTALL_DATA} ${WRKDIR}/pherb_consumer.newsyslog.conf \
 		${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/pherb_consumer.conf.sample
 	${INSTALL_DATA} ${WRKSRC}/includes/*.php ${STAGEDIR}${LIBEXECDIR}/includes/
+	${INSTALL_DATA} ${WRKSRC}/pipelines/*.json ${STAGEDIR}${LIBEXECDIR}/pipelines/
 	${INSTALL_DATA} ${WRKSRC}/schema/*.sql ${STAGEDIR}${LIBEXECDIR}/schema/
 	@(cd ${WRKSRC}/libraries && ${COPYTREE_SHARE} . ${STAGEDIR}${LIBEXECDIR}/libraries)
 	@(cd ${WRKSRC}/system && ${COPYTREE_SHARE} . ${STAGEDIR}${LIBEXECDIR}/system)

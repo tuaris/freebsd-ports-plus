@@ -21,6 +21,7 @@ do-install:
 	@${MKDIR} ${STAGEDIR}${WWWDIR}/config
 	@${MKDIR} ${STAGEDIR}${WWWDIR}/includes
 	@${MKDIR} ${STAGEDIR}${WWWDIR}/libraries
+	@${MKDIR} ${STAGEDIR}${WWWDIR}/pipelines
 	@${MKDIR} ${STAGEDIR}${WWWDIR}/system
 	${INSTALL_DATA} ${WRKSRC}/api/.htaccess ${STAGEDIR}${WWWDIR}/api/.htaccess
 	${INSTALL_DATA} ${WRKSRC}/api/index.php ${STAGEDIR}${WWWDIR}/api/index.php
@@ -28,6 +29,7 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/config/settings.ini.sample ${STAGEDIR}${WWWDIR}/config/
 	${INSTALL_DATA} ${WRKSRC}/includes/*.php ${STAGEDIR}${WWWDIR}/includes/
 	@(cd ${WRKSRC}/libraries && ${COPYTREE_SHARE} . ${STAGEDIR}${WWWDIR}/libraries)
+	${INSTALL_DATA} ${WRKSRC}/pipelines/*.json ${STAGEDIR}${WWWDIR}/pipelines/
 	@(cd ${WRKSRC}/system && ${COPYTREE_SHARE} . ${STAGEDIR}${WWWDIR}/system)
 
 .include "${MASTERDIR}/Makefile"
